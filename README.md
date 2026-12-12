@@ -35,6 +35,8 @@ To go public with them, add to `_includes/nav.html`:
 ## Structure
 
 - `index.html` — the single-page homepage (hero, season, schedule, team, sponsors)
+  - **Schedule:** one `.sched-row` per event, in date order, each with `data-start` and `data-end` (YYYY-MM-DD), `data-name`, and an optional `data-where`. A script at the foot of the page dims events that are over, flags the next one, and names it in the top bar, so the page stays current on its own. To change the schedule, edit the rows; nothing else needs touching.
+  - **Sponsors:** the levels and what each receives match the sponsor packet.
 - `_includes/` — topbar, nav, footer, head shared by every page
 - `_layouts/` — `shell` (page frame), `post`, `portfolio-entry`
 - `assets/css/main.css` — the whole theme: blue grounds, honey ink, Fredoka + Jost (both SIL OFL, self-hosted in `assets/fonts/`)

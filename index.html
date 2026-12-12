@@ -90,7 +90,7 @@ title: MCMS Robotics — FTC 33477 & 33744
            on Earth at the same moment. This year the field turns into a hive: robots collect
            and score <b style="color:var(--ink)">Pollen</b>, and the swarm that works together sweetest, wins.</p>
         <div class="hex-facts">
-          <div class="hex-fact"><span class="hex"></span><div><b>Reveal: Sept 12, 8 AM.</b> <span>We watch the broadcast together, then read the manual the same day.</span></div></div>
+          <div class="hex-fact"><span class="hex"></span><div><b>Revealed September 12.</b> <span>We have been designing, building, and testing ever since.</span></div></div>
           <div class="hex-fact"><span class="hex"></span><div><b>Two robots from scratch.</b> <span>Each team designs, builds, and programs its own, in Java, by 6th–8th graders.</span></div></div>
           <div class="hex-fact"><span class="hex"></span><div><b>Home field.</b> <span>League meets run in the Meridian Creek gym — come watch.</span></div></div>
         </div>
@@ -103,22 +103,24 @@ title: MCMS Robotics — FTC 33477 & 33744
       <span class="label">Where we'll be</span>
       <h2>Season schedule</h2>
     </div>
-    <div class="sched">
-      <div class="sched-row"><span class="date">SEP 12</span><div class="what"><b>FTC Kickoff — BIOBUZZ reveal</b><span>Location TBD</span></div><span class="chip out">Season start</span></div>
-      <div class="sched-row"><span class="date">SEP 19</span><div class="what"><b>FirstFare coaches &amp; team conference</b><span>Portland State University</span></div><span class="chip out">Training</span></div>
-      <div class="sched-row"><span class="date">OCT 31</span><div class="what"><b>League Meet 0</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
-      <div class="sched-row"><span class="date">NOV 14</span><div class="what"><b>League Meet 1</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
-      <div class="sched-row"><span class="date">DEC 12</span><div class="what"><b>League Meet 2</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
-      <div class="sched-row"><span class="date">JAN 9</span><div class="what"><b>League Meet 3</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
-      <div class="sched-row"><span class="date">JAN 30</span><div class="what"><b>League Meet 4 — Qualifiers</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
-      <div class="sched-row"><span class="date">FEB 13–14</span><div class="what"><b>Spark Invitational</b><span>Location TBD</span></div><span class="chip out">Invite</span></div>
-      <div class="sched-row"><span class="date">FEB 27–28</span><div class="what"><b>FTC State Championships</b><span>Location TBD</span></div><span class="chip out">The goal</span></div>
+    <div class="sched" id="sched">
+      <!-- One row per event, in date order. data-start and data-end (YYYY-MM-DD) drive the script at the
+           bottom of this page: it dims rows that are over, flags the next one, and puts it in the top bar. -->
+      <div class="sched-row past" data-start="2026-09-12" data-end="2026-09-12" data-name="FTC Kickoff"><span class="date">SEP 12</span><div class="what"><b>FTC Kickoff — BIOBUZZ reveal</b><span>Worldwide game reveal</span></div><span class="chip out">Season start</span></div>
+      <div class="sched-row past" data-start="2026-09-19" data-end="2026-09-19" data-name="FirstFare"><span class="date">SEP 19</span><div class="what"><b>FirstFare coaches &amp; team conference</b><span>Portland State University</span></div><span class="chip out">Training</span></div>
+      <div class="sched-row past" data-start="2026-10-31" data-end="2026-10-31" data-name="League Meet 0" data-where="In our own gym"><span class="date">OCT 31</span><div class="what"><b>League Meet 0</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
+      <div class="sched-row past" data-start="2026-11-14" data-end="2026-11-14" data-name="League Meet 1" data-where="In our own gym"><span class="date">NOV 14</span><div class="what"><b>League Meet 1</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
+      <div class="sched-row" data-start="2026-12-12" data-end="2026-12-12" data-name="League Meet 2" data-where="In our own gym"><span class="date">DEC 12</span><div class="what"><b>League Meet 2</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
+      <div class="sched-row" data-start="2027-01-09" data-end="2027-01-09" data-name="League Meet 3" data-where="In our own gym"><span class="date">JAN 9</span><div class="what"><b>League Meet 3</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
+      <div class="sched-row" data-start="2027-01-30" data-end="2027-01-30" data-name="League Tournament" data-where="In our own gym"><span class="date">JAN 30</span><div class="what"><b>League Tournament — Qualifiers</b><span>With the Willamette Valley League &middot; Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
+      <div class="sched-row" data-start="2027-02-13" data-end="2027-02-14" data-name="Spark Invitational" data-where="Philomath High School"><span class="date">FEB 13–14</span><div class="what"><b>Spark Invitational</b><span>Philomath High School, Philomath &middot; By invitation</span></div><span class="chip out">Invite</span></div>
+      <div class="sched-row" data-start="2027-02-27" data-end="2027-02-28" data-name="FTC State Championship"><span class="date">FEB 27–28</span><div class="what"><b>FTC State Championship</b><span>Location to be announced</span></div><span class="chip out">The goal</span></div>
     </div>
   </section>
 
   <section id="team">
     <div class="sec-head">
-      <span class="label">Rookie year, real engineering</span>
+      <span class="label">Third season, real engineering</span>
       <h2>How the herd works</h2>
     </div>
     <div class="creed">
@@ -132,18 +134,56 @@ title: MCMS Robotics — FTC 33477 & 33744
     <div class="sponsor">
       <div>
         <h2>Inspire the <span>next generation</span> of engineers — right here in Wilsonville.</h2>
-        <p>Your sponsorship buys motors, metal, and competition fees for two rookie teams of
+        <p>Your sponsorship buys motors, metal, and competition fees for two teams of
            Wilsonville middle schoolers — and it buys something bigger: the skills, confidence,
-           and belonging that turn curious kids into tomorrow's builders. Your name rides with
-           us on both robots, the pit, and the jerseys at every event.</p>
+           and belonging that turn curious kids into tomorrow's builders.</p>
+        <p>Every sponsor gets a handwritten thank-you and a signed team photo from the students.
+           Your name or logo goes on this website and on our sponsor board at every home meet.</p>
         <div class="actions"><a class="cta" href="mailto:{{ site.email }}?subject=MCMS%20Robotics%20sponsorship">Become a sponsor</a><a class="cta ghost" href="mailto:{{ site.email }}?subject=Sponsor%20packet%20request">Request sponsor packet</a></div>
+        <p class="fine">Checks are payable to Meridian Creek Middle School, with &ldquo;Robotics&rdquo; on the memo line.
+           Each level includes everything in the levels below it.</p>
       </div>
       <div class="tiers">
-        <div class="tier"><b>Dark Horse</b><span>$1,000+</span></div>
-        <div class="tier"><b>Stallion</b><span>$500</span></div>
-        <div class="tier"><b>Colt</b><span>$250</span></div>
-        <div class="tier"><b>Friend of the herd</b><span>Any</span></div>
+        <div class="tier top"><div><b>Top Speed</b><small>Covers next season&rsquo;s robot upgrades and registration for both teams. Largest logo, top spot, and a place on our 2027&ndash;28 team shirt.</small></div><span>$3,000+</span></div>
+        <div class="tier"><div><b>Dark Horse</b><small>Large logo and link on our website. Large logo on the sponsor board.</small></div><span>$1,000</span></div>
+        <div class="tier"><div><b>Stallion</b><small>Logo and link on our website. Logo on the sponsor board.</small></div><span>$500</span></div>
+        <div class="tier"><div><b>Colt</b><small>Name on our website and on the sponsor board.</small></div><span>$250</span></div>
+        <div class="tier"><div><b>Friend of the herd</b><small>Name on our website.</small></div><span>Any amount</span></div>
       </div>
     </div>
   </section>
 </main>
+<script>
+  // Keeps the schedule and the top bar current without anyone editing the page: reads the rows in
+  // #sched, dims the ones that are over, flags the next one (or today's), and names it in the top bar.
+  (function () {
+    var rows = document.querySelectorAll('#sched .sched-row[data-start]');
+    if (!rows.length) return;
+    var now = new Date();
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    var today = now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate());
+    var next = null, live = false;
+    Array.prototype.forEach.call(rows, function (row) {
+      var start = row.getAttribute('data-start');
+      var end = row.getAttribute('data-end') || start;
+      row.classList.remove('past');
+      if (end < today) { row.classList.add('past'); return; }
+      if (next) return;
+      next = row;
+      live = start <= today;
+      row.classList.add(live ? 'today' : 'next');
+      var flag = document.createElement('em');
+      flag.className = 'flag';
+      flag.textContent = live ? 'Today' : 'Next up';
+      row.querySelector('.date').appendChild(flag);
+    });
+    var bar = document.getElementById('bar-text');
+    if (!bar || !next) return;
+    var d = next.getAttribute('data-start').split('-');
+    var day = new Date(+d[0], d[1] - 1, +d[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    var name = next.getAttribute('data-name');
+    var where = next.getAttribute('data-where');
+    bar.textContent = 'BIOBUZZ\u2122 season is here \u00B7 ' + (live ? 'Today: ' + name : 'Next up: ' + name + ', ' + day) +
+      (where ? ' \u00B7 ' + where : '');
+  })();
+</script>

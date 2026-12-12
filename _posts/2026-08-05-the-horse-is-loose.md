@@ -2,7 +2,7 @@
 title: "The horse is loose"
 ---
 
-DarkHorse Robotics exists. A rookie FIRST Tech Challenge team of 6th–8th graders
+DarkHorse Robotics exists. A FIRST Tech Challenge team of 6th–8th graders
 at Meridian Creek Middle School is officially saddling up for the 2026–27
 **BIOBUZZ** season.
 
