@@ -105,16 +105,18 @@ title: MCMS Robotics — FTC 33477 & 33744
     </div>
     <div class="sched" id="sched">
       <!-- One row per event, in date order. data-start and data-end (YYYY-MM-DD) drive the script at the
-           bottom of this page: it dims rows that are over, flags the next one, and puts it in the top bar. -->
+           bottom of this page: it dims rows that are over, flags the next one, and puts it in the top bar.
+           data-until (HH:MM, 24-hour) is when the event ends on its last day; after that the page moves on.
+           data-over marks an event as finished no matter what the clock says. -->
       <div class="sched-row past" data-start="2026-09-12" data-end="2026-09-12" data-name="FTC Kickoff"><span class="date">SEP 12</span><div class="what"><b>FTC Kickoff — BIOBUZZ reveal</b><span>Worldwide game reveal</span></div><span class="chip out">Season start</span></div>
       <div class="sched-row past" data-start="2026-09-19" data-end="2026-09-19" data-name="FirstFare"><span class="date">SEP 19</span><div class="what"><b>FirstFare coaches &amp; team conference</b><span>Portland State University</span></div><span class="chip out">Training</span></div>
       <div class="sched-row past" data-start="2026-10-31" data-end="2026-10-31" data-name="League Meet 0" data-where="In our own gym"><span class="date">OCT 31</span><div class="what"><b>League Meet 0</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
       <div class="sched-row past" data-start="2026-11-14" data-end="2026-11-14" data-name="League Meet 1" data-where="In our own gym"><span class="date">NOV 14</span><div class="what"><b>League Meet 1</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
-      <div class="sched-row" data-start="2026-12-12" data-end="2026-12-12" data-name="League Meet 2" data-where="In our own gym"><span class="date">DEC 12</span><div class="what"><b>League Meet 2</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
-      <div class="sched-row" data-start="2027-01-09" data-end="2027-01-09" data-name="League Meet 3" data-where="In our own gym"><span class="date">JAN 9</span><div class="what"><b>League Meet 3</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
-      <div class="sched-row" data-start="2027-01-30" data-end="2027-01-30" data-name="League Tournament" data-where="In our own gym"><span class="date">JAN 30</span><div class="what"><b>League Tournament — Qualifiers</b><span>With the Willamette Valley League &middot; Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
-      <div class="sched-row" data-start="2027-02-13" data-end="2027-02-14" data-name="Spark Invitational" data-where="Philomath High School"><span class="date">FEB 13–14</span><div class="what"><b>Spark Invitational</b><span>Philomath High School, Philomath &middot; By invitation</span></div><span class="chip out">Invite</span></div>
-      <div class="sched-row" data-start="2027-02-27" data-end="2027-02-28" data-name="FTC State Championship"><span class="date">FEB 27–28</span><div class="what"><b>FTC State Championship</b><span>Location to be announced</span></div><span class="chip out">The goal</span></div>
+      <div class="sched-row past" data-start="2026-12-12" data-end="2026-12-12" data-until="16:00" data-over data-name="League Meet 2" data-where="In our own gym"><span class="date">DEC 12</span><div class="what"><b>League Meet 2</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
+      <div class="sched-row" data-start="2027-01-09" data-end="2027-01-09" data-until="16:00" data-name="League Meet 3" data-where="In our own gym"><span class="date">JAN 9</span><div class="what"><b>League Meet 3</b><span>Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
+      <div class="sched-row" data-start="2027-01-30" data-end="2027-01-30" data-until="16:00" data-name="League Tournament" data-where="In our own gym"><span class="date">JAN 30</span><div class="what"><b>League Tournament — Qualifiers</b><span>With the Willamette Valley League &middot; Meridian Creek Middle School &middot; 8:00 AM &ndash; 4:00 PM</span></div><span class="chip">Home gym</span></div>
+      <div class="sched-row" data-start="2027-02-13" data-end="2027-02-14" data-until="17:00" data-name="Spark Invitational" data-where="Philomath High School"><span class="date">FEB 13–14</span><div class="what"><b>Spark Invitational</b><span>Philomath High School, Philomath &middot; By invitation</span></div><span class="chip out">Invite</span></div>
+      <div class="sched-row" data-start="2027-02-27" data-end="2027-02-28" data-until="17:00" data-name="FTC State Championship"><span class="date">FEB 27–28</span><div class="what"><b>FTC State Championship</b><span>Location to be announced</span></div><span class="chip out">The goal</span></div>
     </div>
   </section>
 
@@ -156,18 +158,23 @@ title: MCMS Robotics — FTC 33477 & 33744
 <script>
   // Keeps the schedule and the top bar current without anyone editing the page: reads the rows in
   // #sched, dims the ones that are over, flags the next one (or today's), and names it in the top bar.
+  // An event is over when its last day has passed, when its data-until time has passed on that day,
+  // or when the row carries data-over.
   (function () {
     var rows = document.querySelectorAll('#sched .sched-row[data-start]');
     if (!rows.length) return;
     var now = new Date();
     var two = function (n) { return (n < 10 ? '0' : '') + n; };
     var today = now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate());
+    var clock = two(now.getHours()) + ':' + two(now.getMinutes());
     var next = null, live = false;
     Array.prototype.forEach.call(rows, function (row) {
       var start = row.getAttribute('data-start');
       var end = row.getAttribute('data-end') || start;
+      var until = row.getAttribute('data-until');
+      var over = end < today || (end === today && until && clock >= until) || row.hasAttribute('data-over');
       row.classList.remove('past');
-      if (end < today) { row.classList.add('past'); return; }
+      if (over) { row.classList.add('past'); return; }
       if (next) return;
       next = row;
       live = start <= today;
