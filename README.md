@@ -36,7 +36,7 @@ To go public with them, add to `_includes/nav.html`:
 
 - `index.html` — the single-page homepage (hero, season, schedule, team, sponsors)
   - **Schedule:** one `.sched-row` per event, in date order, each with `data-start` and `data-end` (YYYY-MM-DD), `data-name`, and an optional `data-where`. A script at the foot of the page dims events that are over, flags the next one, and names it in the top bar, so the page stays current on its own. An event counts as over when its last day has passed, when its `data-until` time (HH:MM, 24-hour) has passed on that day, or when the row carries `data-over`. To change the schedule, edit the rows; nothing else needs touching.
-  - **Sponsors:** the levels and what each receives match the sponsor packet.
+  - **Sponsors:** the levels and what each receives match the sponsor packet. The **Sponsor packet (PDF)** button opens `assets/docs/mcms-robotics-sponsor-packet.pdf`: the two-page packet from the team app, without the school district's W-9 and without a phone number (in the app, `/sponsors/packet.pdf?web=1`). Post only that copy: the packet the app prints for handing out carries a coach's phone number, which must not go on the website or into this repository. The file is a snapshot. Page 1 names the next two home meets and page 2 gives a gift date for the sponsor board, so replace the file after each home meet. Keep the file name, so links to it keep working.
 - `_includes/` — topbar, nav, footer, head shared by every page
 - `_layouts/` — `shell` (page frame), `post`, `portfolio-entry`
 - `assets/css/main.css` — the whole theme: blue grounds, honey ink, Fredoka + Jost (both SIL OFL, self-hosted in `assets/fonts/`)
